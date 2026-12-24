@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santa Drone Show</title>
+<meta name="claude:search" content="An animated night-sky drone show where glowing dots form Santa, who hangs his hat on a tall tower. Type your own greeting and replay it.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#0b0810;color:#f4e9e4;font:16px system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+canvas{width:min(100%,480px);max-height:calc(100% - 140px);aspect-ratio:480/624;object-fit:contain}
+div{display:flex;gap:8px;width:min(92%,440px)}
+input,button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #6b4a55;background:#1a121c;color:inherit}
+input{flex:1;min-width:0}button{background:#9e1f45;border-color:#9e1f45;cursor:pointer}
+#gate{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow:auto;text-align:center;background:radial-gradient(#ffffffcc 1.5px,transparent 2px) 0 0/53px 61px,linear-gradient(#0d1233,#3a1030);animation:snow 6s linear infinite}
+#gate[hidden]{display:none}#gate svg{width:min(100%,420px);flex:none}#gate svg:nth-of-type(2){max-height:48%}#gate h1{font:700 26px Georgia,serif;margin:0}#gate p{margin:0;font-size:14px}
+#open{font:700 22px Georgia,serif;padding:16px 40px;border-radius:99px;background:#e0244f;border:3px solid #ffd58a;color:#fff}
+@keyframes snow{to{background-position:0 610px,0 0}}
+@media(prefers-reduced-motion:reduce){#gate{animation:none}}
+</style>
+</head>
+<body>
+<section id="gate">
+<svg viewBox="0 0 400 60" aria-hidden="true"><path d="M0 14Q62 50 124 14T248 14T372 14T496 14" fill="none" stroke="#3d7a55" stroke-width="3"/><circle cx="14" cy="26" r="6" fill="#ff2b63"><animate attributeName="opacity" values="1;.3;1" dur="1.0s" repeatCount="indefinite"/></circle><circle cx="45" cy="36" r="6" fill="#ffd58a"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="76" cy="36" r="6" fill="#5fe0a0"><animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="107" cy="26" r="6" fill="#8fe3ff"><animate attributeName="opacity" values="1;.3;1" dur="1.0s" repeatCount="indefinite"/></circle><circle cx="138" cy="26" r="6" fill="#ff2b63"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="169" cy="36" r="6" fill="#ffd58a"><animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="200" cy="36" r="6" fill="#5fe0a0"><animate attributeName="opacity" values="1;.3;1" dur="1.0s" repeatCount="indefinite"/></circle><circle cx="231" cy="26" r="6" fill="#8fe3ff"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="262" cy="26" r="6" fill="#ff2b63"><animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="293" cy="36" r="6" fill="#ffd58a"><animate attributeName="opacity" values="1;.3;1" dur="1.0s" repeatCount="indefinite"/></circle><circle cx="324" cy="36" r="6" fill="#5fe0a0"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="355" cy="26" r="6" fill="#8fe3ff"><animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="386" cy="26" r="6" fill="#ff2b63"><animate attributeName="opacity" values="1;.3;1" dur="1.0s" repeatCount="indefinite"/></circle></svg>
+<h1>A surprise is waiting for you</h1>
+<svg viewBox="0 0 400 300" role="img" aria-label="Santa waving between two elves">
+<defs><g id="elf"><path d="M-22 40h16v30h-20zM6 40h16l4 30H6z" fill="#1f7a4a"/><path d="M-30 45L-18-5H18L30 45Z" fill="#2fa865"/><path d="M-20 22h40v8h-40z" fill="#c8234f"/><path d="M-26-30l-18-10 16 24zM26-30l18-10-16 24z" fill="#f4b894"/><circle cy="-28" r="27" fill="#ffc9a8"/><path d="M-30-42Q-4-108 40-62L20-62 30-42Z" fill="#2fa865"/><path d="M-32-48h64v10h-64z" fill="#c8234f"/><circle cx="41" cy="-61" r="7" fill="#ffd58a"/><circle cx="-9" cy="-29" r="3.5" fill="#2a0d18"/><circle cx="9" cy="-29" r="3.5" fill="#2a0d18"/><path d="M-10-17q10 10 20 0" fill="none" stroke="#2a0d18" stroke-width="3"/></g></defs>
+<ellipse cx="200" cy="278" rx="195" ry="20" fill="#e8eefc"/>
+<g><animateMotion path="M335 232A135 38 0 0 1 65 232A135 38 0 0 1 335 232" begin="-0s" dur="6s" repeatCount="indefinite"/><animate attributeName="visibility" values="hidden;visible" keyTimes="0;.5" calcMode="discrete" begin="-0s" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur=".5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-9;9;-9" dur="1s" repeatCount="indefinite"/><use href="#elf" transform="scale(.7)"/></g></g></g><g><animateMotion path="M335 232A135 38 0 0 1 65 232A135 38 0 0 1 335 232" begin="-2s" dur="6s" repeatCount="indefinite"/><animate attributeName="visibility" values="hidden;visible" keyTimes="0;.5" calcMode="discrete" begin="-2s" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur=".5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-9;9;-9" dur="1s" repeatCount="indefinite"/><use href="#elf" transform="scale(.7)"/></g></g></g><g><animateMotion path="M335 232A135 38 0 0 1 65 232A135 38 0 0 1 335 232" begin="-4s" dur="6s" repeatCount="indefinite"/><animate attributeName="visibility" values="hidden;visible" keyTimes="0;.5" calcMode="discrete" begin="-4s" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur=".5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-9;9;-9" dur="1s" repeatCount="indefinite"/><use href="#elf" transform="scale(.7)"/></g></g></g>
+<path d="M165 225h28v48h-40zM207 225h28l12 48h-40z" fill="#2a1a24"/>
+<g><animateTransform attributeName="transform" type="rotate" values="-18 148 130;22 148 130;-18 148 130" dur=".9s" repeatCount="indefinite"/><path d="M148 130L98 80" stroke="#e0244f" stroke-width="26" stroke-linecap="round"/><circle cx="94" cy="76" r="17" fill="#fff"/></g>
+<ellipse cx="200" cy="180" rx="68" ry="72" fill="#e0244f"/><path d="M190 120h20v130h-20z" fill="#fff"/><path d="M134 190h132v18H134z" fill="#2a1a24"/><rect x="186" y="187" width="28" height="24" fill="none" stroke="#ffd58a" stroke-width="6"/>
+<circle cx="200" cy="88" r="38" fill="#ffc9a8"/><path d="M158 92q0 70 42 68t42-68q-20 24-42 8-22 16-42-8" fill="#fff"/>
+<path d="M160 66Q196-4 258 56L232 52 240 66Z" fill="#e0244f"/><rect x="158" y="58" width="84" height="16" rx="8" fill="#fff"/><circle cx="259" cy="58" r="11" fill="#fff"/>
+<circle cx="186" cy="84" r="4.5" fill="#2a0d18"/><circle cx="214" cy="84" r="4.5" fill="#2a0d18"/><circle cx="200" cy="97" r="8" fill="#f08a7a"/>
+<g><animateMotion path="M335 232A135 38 0 0 1 65 232A135 38 0 0 1 335 232" begin="-0s" dur="6s" repeatCount="indefinite"/><animate attributeName="visibility" values="visible;hidden" keyTimes="0;.5" calcMode="discrete" begin="-0s" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur=".5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-9;9;-9" dur="1s" repeatCount="indefinite"/><use href="#elf" transform="scale(.7)"/></g></g></g><g><animateMotion path="M335 232A135 38 0 0 1 65 232A135 38 0 0 1 335 232" begin="-2s" dur="6s" repeatCount="indefinite"/><animate attributeName="visibility" values="visible;hidden" keyTimes="0;.5" calcMode="discrete" begin="-2s" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur=".5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-9;9;-9" dur="1s" repeatCount="indefinite"/><use href="#elf" transform="scale(.7)"/></g></g></g><g><animateMotion path="M335 232A135 38 0 0 1 65 232A135 38 0 0 1 335 232" begin="-4s" dur="6s" repeatCount="indefinite"/><animate attributeName="visibility" values="visible;hidden" keyTimes="0;.5" calcMode="discrete" begin="-4s" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur=".5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-9;9;-9" dur="1s" repeatCount="indefinite"/><use href="#elf" transform="scale(.7)"/></g></g></g></svg>
+<button id="open">Merry Christmas</button>
+<p>Tap the button. Sound on.</p>
+</section>
+<canvas id="c" width="960" height="1248" aria-label="Drone show of Santa hanging his hat on a tower"></canvas>
+<div><input id="msg" value="MERRY CHRISTMAS" maxlength="28" aria-label="Your greeting"><button id="go">Launch show</button></div>
+<div><button id="rec">Download my show</button></div>
+<p id="note" role="status" style="margin:0;min-height:1.2em;font-size:13px"></p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),msg=document.getElementById('msg');
+const off=document.createElement('canvas');off.width=480;off.height=624;
+const o=off.getContext('2d',{willReadFrequently:true});
+const RED='#ff2b63',WHITE='#ffffff',SKIN='#ffbfa0',GOLD='#ffd58a',DARK='#b9aecb',EYE='#2a0d18';
+function oval(a,b,rx,ry,col){o.fillStyle=col;o.beginPath();o.ellipse(a,b,rx,ry,0,0,7);o.fill()}
+function limb(pts,w,col){o.strokeStyle=col;o.lineWidth=w;o.lineCap=o.lineJoin='round';o.beginPath();pts.forEach((p,i)=>i?o.lineTo(...p):o.moveTo(...p));o.stroke()}
+// turn a drawing into drone positions
+function sample(draw,n,gap=5){
+  o.clearRect(0,0,480,624);draw();
+  const d=o.getImageData(0,0,480,624).data,p=[];
+  for(let j=0;j<624;j+=gap)for(let i=0;i<480;i+=gap){const k=(j*480+i)*4;if(d[k+3]>128)p.push([i,j,`rgb(${d[k]},${d[k+1]},${d[k+2]})`])}
+  return Array.from({length:n},(_,i)=>p[Math.floor(i*p.length/n)]||[240,300,'#000']);
+}
+const big=draw=>()=>{o.save();o.translate(115,546);o.scale(1.25,1.25);o.translate(-115,-546);draw();o.restore()};
+const body=()=>{
+  limb([[92,455],[82,520]],34,RED);limb([[138,455],[148,520]],34,RED);
+  oval(72,532,27,14,DARK);oval(160,532,27,14,DARK);
+  oval(115,390,62,80,RED);limb([[115,320],[115,465]],13,WHITE);
+  limb([[58,420],[172,420]],14,DARK);oval(115,420,13,11,GOLD);oval(115,464,55,10,WHITE);
+  limb([[70,335],[38,385],[52,425]],30,RED);oval(53,434,15,15,WHITE);
+  oval(115,278,35,36,SKIN);oval(115,312,42,35,WHITE);oval(115,298,13,9,SKIN);
+  oval(101,272,6,6,EYE);oval(129,272,6,6,EYE);
+  limb([[160,430],[180,470]],6,WHITE);oval(188,485,26,32,'#7a1c3c');
+};
+const arm=(e,h)=>()=>{limb([[158,335],e,h],30,RED);oval(...h,15,15,WHITE)};
+const hat=(a,b)=>()=>{
+  o.fillStyle=RED;o.beginPath();o.moveTo(a-42,b);o.quadraticCurveTo(a-5,b-72,a+45,b-18);o.lineTo(a+38,b);o.fill();
+  limb([[a-40,b+3],[a+38,b+3]],18,WHITE);oval(a+49,b-15,12,12,WHITE);
+};
+const words=t=>()=>{
+  const lines=t.toUpperCase().split(' ');o.fillStyle='#f3d9c8';o.textAlign='center';
+  let size=38;o.font=`bold ${size}px Arial`;
+  const w=Math.max(...lines.map(l=>o.measureText(l).width));if(w>140)size*=140/w;
+  o.font=`bold ${size}px Arial`;lines.forEach((l,i)=>o.fillText(l,402,290+i*size*1.15));
+};
+const SPIRE=[300,92];
+const drones=n=>Array.from({length:n},()=>({x:Math.random()*220,y:200+Math.random()*250,col:'#cfc6d8',s:.025+Math.random()*.05,a:0}));
+let G,P,start,AC,out,cued,burst;
+function bell(f,at,len=.5,v=.12){[1,2.76].forEach((m,i)=>{const n=AC.createOscillator(),g=AC.createGain();n.frequency.value=f*m;g.gain.setValueAtTime(v/(1+i*4),at);g.gain.exponentialRampToValueAtTime(.001,at+len);n.connect(g).connect(out);n.start(at);n.stop(at+len)})}
+function noise(at,len,freq,v){const b=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);const n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();n.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=v;n.connect(f).connect(g).connect(out);n.start(at)}
+let song;
+function party(at){
+  const ac=AC,to=out;
+  if(song)return void ac.decodeAudioData(song.slice(0)).then(b=>{const n=ac.createBufferSource();n.buffer=b;n.connect(to);n.start(Math.max(at,ac.currentTime))}).catch(()=>groove(at));
+  groove(at);
+}
+function groove(at){
+  const tune=[587,0,740,880,0,740,988,880,0,784,659,0,784,740,659,587];
+  for(let i=0;i<64;i++){const t=at+i*.22,f=tune[i%16];if(f)bell(f,t,.3,.11);
+    if([0,3,6,10,12].includes(i%16))noise(t,.07,2500,.7);
+    if(i%4==0)bell([147,196,220,147][(i>>4)%4],t,.4,.2);}
+}
+function sound(){
+  if(AC)AC.close();AC=new AudioContext();out=AC.createGain();out.connect(AC.destination);
+  const T=AC.currentTime+.1,E=659,F=698,G5=784,C=523,D=587;
+  [E,E,E,0,E,E,E,0,E,G5,C,D,E,0,0,0,F,F,F,F,F,E,E,E,E,D,D,E,D,0,G5].forEach((f,i)=>f&&bell(f,T+i*.29));
+  [0,3.2,6].forEach(a=>noise(T+a/1.5,.6,900,.25));
+  party(T+10);
+}
+function launch(){
+  P={body:sample(big(body),2200,4),down:sample(big(arm([195,385],[180,425])),170,4),up:sample(big(arm([215,285],[252,175])),170,4),
+    waveA:sample(big(arm([205,345],[215,290])),170,4),waveB:sample(big(arm([200,348],[235,305])),170,4),
+    head:sample(hat(115,182),300,4),high:sample(hat(290,80),300,4),top:sample(hat(...SPIRE),300,4),
+    text:sample(words(msg.value.trim()||'MERRY CHRISTMAS'),550,3)};
+  G={body:drones(2200),arm:drones(170),hat:drones(300),text:drones(550)};
+  G.text.forEach(d=>{d.x=330+Math.random()*150;d.y=220+Math.random()*220});
+  P.big=sample(()=>{const l=(msg.value.trim()||'MERRY CHRISTMAS').toUpperCase().split(' ');o.textAlign='center';o.fillStyle='#ffe3c4';o.font='bold 90px Arial';const k=Math.min(1,420/Math.max(...l.map(w=>o.measureText(w).width)),360/(l.length*100));o.font=`bold ${90*k}px Arial`;l.forEach((w,i)=>o.fillText(w,240,250+(i-(l.length-1)/2)*100*k))},3220,4);
+  burst=Array.from({length:3220},()=>{const a=Math.random()*7,q=60+Math.random()*190;return[240+Math.cos(a)*q,260+Math.sin(a)*q,['#ffd58a','#ff5d8f','#8fe3ff','#eee6ee'][Math.random()*4|0]]});
+  start=performance.now();
+}
+function move(g,pts,dx=0,dy=0){g.forEach((d,i)=>{const [a,b,col]=pts[i];d.x+=(a+dx-d.x)*d.s*1.5;d.y+=(b+dy-d.y)*d.s*1.5;d.col=col;d.a=Math.min(1,d.a+.02)})}
+const stars=Array.from({length:60},()=>[Math.random()*480,Math.random()*450]);
+function city(){
+  x.fillStyle='#888';stars.forEach(s=>x.fillRect(...s,1,1));
+  const [sx,top]=SPIRE;
+  x.fillStyle=GOLD;x.fillRect(sx-1,top,2,60);
+  for(let y=145,i=0;y<624;y+=6,i++){
+    const w=4+(y-145)*.1+(i%9<3?4:0);
+    x.fillStyle='#2a1420';x.fillRect(sx-w,y,w*2,6);
+    for(let a=sx-w+2;a<sx+w-2;a+=5){x.fillStyle=(a*7+y)%11<4?GOLD:'#76283f';x.fillRect(a,y+2,2,2)}
+  }
+  for(let i=0;i<22;i++){const h=28+(i*37)%48,a=i*23-8;x.fillStyle='#1b1018';x.fillRect(a,624-h,20,h);
+    x.fillStyle='#e8a35c';for(let y=628-h;y<620;y+=9)x.fillRect(a+4+(y%3)*3,y,3,3)}
+}
+function fireworks(t){
+  [[90,130,15,'#ffd58a'],[380,200,15.5,'#ff5d8f'],[200,80,16.1,'#8fe3ff'],[400,100,18,'#ffd58a'],[80,230,18.8,'#ff5d8f']].forEach(([a,b,at,col])=>{
+    const q=t-at;if(q<0||q>1.6)return;x.fillStyle=col;x.globalAlpha=1-q/1.6;
+    for(let i=0;i<70;i++){const g=i*.0898,v=(40+(i*37)%50)*(1-Math.exp(-q*3));x.fillRect(a+Math.cos(g)*v,b+Math.sin(g)*v+q*q*22,2,2)}
+  });x.globalAlpha=1;
+}
+function water(){
+  x.fillStyle='#0d0b16';x.fillRect(0,566,480,58);x.globalAlpha=.35;
+  for(let i=0;i<29;i++)x.drawImage(c,0,(564-i*4)*2,960,4,Math.sin(performance.now()/400+i)*2,566+i*2,480,2);
+  x.globalAlpha=1;
+}
+function frame(now){
+  let t=(now-start)/1000*1.5;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)t=Math.max(t,10);
+  x.setTransform(2,0,0,2,0,0);x.fillStyle='#0b0810';x.fillRect(0,0,480,624);city();
+  const bob=Math.sin(t*1.6)*3;
+  if(t<15){
+  move(G.body,P.body,0,bob);
+  move(G.arm,t<3.2?P.down:t<7?P.up:t<8.5?P.down:Math.sin(t*5)>0?P.waveA:P.waveB,0,bob);
+  if(t<3.2)move(G.hat,P.head,0,bob);else move(G.hat,t<4.8?P.high:P.top);
+  if(t>6)move(G.text,P.text);
+  }else{let n=0;for(const k in G){const len=G[k].length,at=n;move(G[k],(t<17?burst:P.big).slice(at,at+len));n+=len}}
+  for(const k in G)for(const d of G[k]){
+    x.fillStyle=d.col;x.globalAlpha=d.a*.1;const w=Math.sin(t*2+d.s*500)*.8;x.fillRect(d.x+w-3.5,d.y-3.5,7,7);
+    x.globalAlpha=d.a*(.9+.1*Math.sin(t*4+d.s*900));x.fillRect(d.x+w-1.3,d.y-1.3,2.6,2.6);
+  }
+  x.globalAlpha=1;fireworks(t);water();requestAnimationFrame(frame);
+}
+const $=id=>document.getElementById(id),note=t=>$('note').textContent=t;
+const play=()=>{sound();launch()};
+$('go').onclick=play;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#gate svg').forEach(v=>v.pauseAnimations());
+$('open').onclick=()=>{$('gate').hidden=true;play()};
+fetch('song.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b&&!song)song=b}).catch(()=>{});
+msg.onkeydown=e=>{if(e.key==='Enter')play()};
+let dl=null;window.claude?.use?.('downloads')?.then(d=>dl=d);
+$('rec').onclick=()=>{
+  if(!window.MediaRecorder)return note('This browser can’t record. Try Chrome.');
+  play();const dest=AC.createMediaStreamDestination();out.connect(dest);
+  const stream=c.captureStream(30);stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const m=new MediaRecorder(stream),parts=[];m.ondataavailable=e=>parts.push(e.data);
+  m.onstop=async()=>{
+    $('rec').disabled=false;const data=new Blob(parts,{type:m.mimeType}),filename='santa-show.'+(m.mimeType.includes('mp4')?'mp4':'webm');
+    try{if(dl)await dl.save({filename,data});else{const l=document.createElement('a');l.href=URL.createObjectURL(data);l.download=filename;l.click()}note('Your video is ready.')}catch{note('The video wasn’t saved. Press Download to try again.')}
+  };
+  $('rec').disabled=true;note('Recording 20 seconds. Keep this page open.');m.start();setTimeout(()=>m.stop(),20000);
+};
+function fromHash(){if(location.hash.startsWith('#hi-'))msg.value=location.hash.slice(4).replace(/-/g,' ').trim().slice(0,28);launch()}
+addEventListener('hashchange',fromHash);
+fromHash();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
